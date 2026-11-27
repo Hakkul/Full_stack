@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { z } from 'zod'
 import { zValidator } from '@hono/zod-validator'
-import { rulePendaftaran, DataPendaftaran } from '../schemas/pendaftaranSchema'
+import { rulePendaftaran, DataPendaftaran } from './pendaftaranSchema'
 
 const pendaftaranRoute = new Hono()
 

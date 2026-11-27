@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import { pasangMiddleware } from './middlewares/appMiddleware'
-import pendaftaranRoute from './routes/pendaftaranRoute'
+import pendaftaranRoute from './modules/pendaftaran/pendaftaranRoute'
 
 const app = new Hono()
 
