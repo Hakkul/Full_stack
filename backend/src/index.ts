@@ -1,9 +1,10 @@
 import { Hono } from 'hono'
+import { pasangMiddleware } from './middlewares/appMiddleware'
+import pendaftaranRoute from './routes/pendaftaranRoute'
 
 const app = new Hono()
 
-app.get('/', (c) => {
-  return c.text('Hello Hono!')
-})
+pasangMiddleware(app)
+app.route('/', pendaftaranRoute)
 
 export default app
