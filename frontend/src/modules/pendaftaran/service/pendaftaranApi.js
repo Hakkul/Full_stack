@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:8787/'
+const API_URL = 'http://localhost:8787/pendaftaran'
 
 export const getPendaftaran = async () => {
   const res = await fetch(API_URL)
