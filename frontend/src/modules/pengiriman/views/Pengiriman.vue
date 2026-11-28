@@ -52,6 +52,15 @@ async function handleUbahStatus({ id, statusBaru }) {
   daftarPengiriman.value = await ambilDaftarPengiriman()
 }
 
+const [resPendaftar, resPengiriman] = await Promise.all([
+  getPendaftaran(),
+  ambilDaftarPengiriman()
+])
+
+// Ambil array-nya langsung kalau dibungkus dalam object { data: [...] }
+daftarPendaftar.value = Array.isArray(resPendaftar) ? resPendaftar : (resPendaftar.data || [])
+daftarPengiriman.value = Array.isArray(resPengiriman) ? resPengiriman : (resPengiriman.data || [])
+
 onMounted(() => {
   muatSemuaData()
 })
