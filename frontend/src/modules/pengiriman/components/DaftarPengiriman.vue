@@ -138,4 +138,19 @@ function gantiStatus(id, statusBaru) {
   font-size: 0.85rem;
   font-weight: 600;
 }
+
+.item-aksi button {
+  padding: 0.5rem 1rem;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.item-aksi button:hover {
+  background-color: #1d4ed8;
+}
 </style>
