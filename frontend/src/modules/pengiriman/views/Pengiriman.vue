@@ -6,10 +6,9 @@ import {
   ambilDaftarPengiriman,
   buatPengiriman,
   ubahStatusPengiriman
-} from '../services/pengirimanApi.js'
+} from '../service/pengirimanAPI.js'
 
-import { ambilDaftarPendaftar } from '../../pendaftaran/service/pendaftaranApi.js'
-
+import { getPendaftaran } from '../../pendaftaran/service/pendaftaranApi.js'
 const daftarPendaftar = ref([])
 const daftarPengiriman = ref([])
 const pesanError = ref('')
@@ -17,7 +16,7 @@ const pesanError = ref('')
 async function muatSemuaData() {
   try {
     const [dataPendaftar, dataPengiriman] = await Promise.all([
-      ambilDaftarPendaftar(),
+      getPendaftaran(),
       ambilDaftarPengiriman()
     ])
     daftarPendaftar.value = dataPendaftar

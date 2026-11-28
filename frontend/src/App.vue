@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 // Sesuaikan huruf besar/kecil nama file pendaftaranView.vue dengan milikmu
 import PendaftaranView from './modules/pendaftaran/views/pendaftaranView.vue'
-import PengirimanView from './modules/pengiriman/views/PengirimanView.vue'
+import Pengiriman from './modules/pengiriman/views/Pengiriman.vue'
 
 const menuAktif = ref('pendaftaran')
 </script>
@@ -28,7 +28,7 @@ const menuAktif = ref('pendaftaran')
 
   <main>
     <PendaftaranView v-if="menuAktif === 'pendaftaran'" />
-    <PengirimanView v-else-if="menuAktif === 'pengiriman'" />
+    <Pengiriman v-else-if="menuAktif === 'pengiriman'" />
   </main>
 </template>
 
