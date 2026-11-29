@@ -2,16 +2,16 @@ import { Hono } from 'hono'
 import { z } from 'zod'
 import { zValidator } from '@hono/zod-validator'
 import { rulePendaftaran, DataPendaftaran } from './pendaftaranSchema'
-
+import { daftarPendaftar } from '../../data/db'
 const pendaftaranRoute = new Hono()
 
-const simpanPendaftaran: DataPendaftaran[] = []
+// const simpanPendaftaran: DataPendaftaran[] = []
 
 pendaftaranRoute.get('/', (c) => {
   return c.json({
     status: true,
-    total: simpanPendaftaran.length,
-    data: simpanPendaftaran
+    total: daftarPendaftar.length,
+    data: daftarPendaftar
   })
 })
 
@@ -30,7 +30,7 @@ pendaftaranRoute.post('/', zValidator('json', rulePendaftaran, (hasil, c) => {
     ...dataAman
   }
 
-  simpanPendaftaran.push(dataBaru)
+  daftarPendaftar.push(dataBaru)
 
   return c.json({
     status: true,

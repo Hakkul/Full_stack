@@ -34,7 +34,11 @@ pengirimanRoute.post('/', async (c) => {
   // Cek apakah pelanggan beneran ada
   const cekPelanggan = daftarPendaftar.find((p) => p.id === pelangganId)
   if (!cekPelanggan) {
-    return c.json({ message: 'Pelanggan tidak ditemukan' }, 404)
+    return c.json({ 
+      message: 'Pelanggan tidak ditemukan',
+      dicari: pelangganId,
+      isiDaftar: daftarPendaftar
+    }, 404)
   }
 
   const paketBaru = {
