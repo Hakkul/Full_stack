@@ -52,7 +52,6 @@ onMounted(() => {
       :pesanNotif="pesanNotif" 
       @kirim="prosesDaftar" 
     />
-    <hr />
     <DaftarPendaftar :daftarUser="daftarData" />
   </div>
 </template>

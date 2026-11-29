@@ -23,29 +23,44 @@ const submitForm = () => {
 
 <template>
   <div class="card">
-    <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; color: #0f172a;">Form Pendaftaran</h2>
-    <p style="font-size: 0.875rem; color: #64748b; margin-bottom: 20px;">Isi data diri lengkap untuk mendaftar ke sistem.</p>
+    <h2>Form Pendaftaran</h2>
+    <p class="subtitle">Isi data diri lengkap untuk mendaftar ke sistem.</p>
 
-    <form @submit.prevent="submitForm" style="display: flex; flex-direction: column; gap: 16px;">
-      <div>
-        <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px; color: #334155;">Nama Lengkap</label>
-        <input v-model="form.nama" placeholder="Masukkan nama lengkap" class="input-modern" />
-        <small v-if="daftarEror?.nama" class="text-error">{{ daftarEror.nama[0] }}</small>
+    <form @submit.prevent="submitForm" class="form-group">
+      <div class="field">
+        <label for="nama">Nama Lengkap</label>
+        <input
+          id="nama"
+          v-model="form.nama"
+          type="text"
+          placeholder="Masukkan nama lengkap"
+        />
+        <small v-if="daftarEror?.nama" class="error-msg">{{ daftarEror.nama[0] }}</small>
       </div>
 
-      <div>
-        <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px; color: #334155;">Alamat</label>
-        <input v-model="form.alamat" placeholder="Masukkan alamat domisili" class="input-modern" />
-        <small v-if="daftarEror?.alamat" class="text-error">{{ daftarEror.alamat[0] }}</small>
+      <div class="field">
+        <label for="alamat">Alamat</label>
+        <input
+          id="alamat"
+          v-model="form.alamat"
+          type="text"
+          placeholder="Masukkan alamat domisili"
+        />
+        <small v-if="daftarEror?.alamat" class="error-msg">{{ daftarEror.alamat[0] }}</small>
       </div>
 
-      <div>
-        <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px; color: #334155;">Nomor HP</label>
-        <input v-model="form.noHp" placeholder="Contoh: 085152300985" class="input-modern" />
-        <small v-if="daftarEror?.noHp" class="text-error">{{ daftarEror.noHp[0] }}</small>
+      <div class="field">
+        <label for="noHp">Nomor HP</label>
+        <input
+          id="noHp"
+          v-model="form.noHp"
+          type="text"
+          placeholder="Contoh: 085152300985"
+        />
+        <small v-if="daftarEror?.noHp" class="error-msg">{{ daftarEror.noHp[0] }}</small>
       </div>
 
-      <button type="submit" class="btn-primary">Daftar Sekarang</button>
+      <button type="submit">Daftar Sekarang</button>
     </form>
 
     <div v-if="pesanNotif" class="alert-box">
@@ -54,52 +69,109 @@ const submitForm = () => {
   </div>
 </template>
 
-<style scoped>
-.input-modern {
+<style scoped> 
+.card {
   width: 100%;
-  padding: 10px 14px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  font-size: 0.95rem;
-  color: #0f172a;
-  background-color: #f8fafc;
-  transition: all 0.2s;
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
 }
-.input-modern:focus {
-  outline: none;
-  border-color: #4f46e5;
-  background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+
+.card h2 {
+  margin-bottom: 8px;
+  color: #222;
+  font-size: 24px;
 }
-.btn-primary {
-  margin-top: 4px;
-  padding: 12px;
-  background-color: #4f46e5;
-  color: white;
-  border: none;
-  border-radius: 10px;
+
+.subtitle {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+/* CSS GRID */
+.form-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.form-group button {
+  width: 100%;
+}
+
+.field label {
   font-weight: 600;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: background-color 0.2s;
+  color: #333;
 }
-.btn-primary:hover {
-  background-color: #4338ca;
+
+.field input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: 0.3s;
 }
-.text-error {
+
+.field input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.error-msg {
   color: #dc2626;
-  font-size: 0.8rem;
-  margin-top: 4px;
-  display: block;
+  font-size: 12px;
 }
+
+.form-group button {
+  grid-column: 1 / -1;
+  padding: 13px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-group button:hover {
+  background: #1d4ed8;
+}
+
 .alert-box {
-  margin-top: 16px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background-color: #f8fafc;
-  border: 1px solid #cbd5e1;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #334155;
+  margin-top: 20px;
+  padding: 12px;
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 6px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .card {
+    padding: 20px; 
+    margin: 20px auto;
+  }
+
+  .form-group {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group button {
+    grid-column: 1;
+  }
 }
 </style>
