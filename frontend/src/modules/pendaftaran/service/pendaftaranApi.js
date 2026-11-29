@@ -11,5 +11,6 @@ export const postPendaftaran = async (dataForm) => {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(dataForm)
   })
-  return await res.json()
+  const hasil = await res.json()
+  return { ok: res.ok, hasil }
 }
